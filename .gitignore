@@ -5,3 +5,6 @@ __pycache__/
 BibleVerse.app/
 *.egg-info/
 dist/
+node_modules/
+.DS_Store
+*.log
