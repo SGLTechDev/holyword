@@ -2,48 +2,84 @@ import urllib.request
 import json
 import time
 
-VERSES = [
-    ("Isaiah", 41, 10), ("John", 14, 6), ("Lamentations", 3, 22),
-    ("Hebrews", 11, 1), ("Philippians", 4, 6), ("1 Corinthians", 13, 4),
-    ("Romans", 5, 8), ("Psalms", 27, 1), ("Proverbs", 3, 6),
-    ("Matthew", 6, 33), ("John", 10, 10), ("2 Corinthians", 12, 9),
-    ("Psalms", 34, 18), ("Romans", 12, 2), ("Deuteronomy", 31, 6),
-    ("Psalms", 37, 4), ("John", 15, 5), ("Philippians", 4, 7),
-    ("1 John", 4, 8), ("Ephesians", 3, 20), ("Psalms", 91, 1),
-    ("Micah", 6, 8), ("James", 1, 2), ("Romans", 15, 13),
-    ("Isaiah", 26, 3), ("Colossians", 3, 23), ("Psalms", 139, 14),
-    ("Matthew", 5, 9), ("1 Peter", 5, 7), ("Zephaniah", 3, 17),
-    ("Hebrews", 12, 1), ("Psalms", 55, 22), ("John", 16, 33),
-    ("1 Corinthians", 16, 13), ("Nahum", 1, 7), ("Isaiah", 43, 2),
-    ("Psalms", 16, 11), ("Proverbs", 16, 3), ("2 Chronicles", 7, 14),
-    ("Habakkuk", 3, 19), ("Matthew", 19, 26), ("Psalms", 28, 7),
-    ("Ephesians", 6, 10), ("Lamentations", 3, 23), ("John", 8, 32),
+BOOKS = [
+    ("genesis", "Genesis"), ("exodus", "Exodus"), ("leviticus", "Leviticus"),
+    ("numbers", "Numbers"), ("deuteronomy", "Deuteronomy"), ("joshua", "Joshua"),
+    ("judges", "Judges"), ("ruth", "Ruth"), ("1samuel", "1 Samuel"),
+    ("2samuel", "2 Samuel"), ("1kings", "1 Kings"), ("2kings", "2 Kings"),
+    ("1chronicles", "1 Chronicles"), ("2chronicles", "2 Chronicles"),
+    ("ezra", "Ezra"), ("nehemiah", "Nehemiah"), ("esther", "Esther"),
+    ("job", "Job"), ("psalms", "Psalms"), ("proverbs", "Proverbs"),
+    ("ecclesiastes", "Ecclesiastes"), ("songofsolomon", "Song of Solomon"),
+    ("isaiah", "Isaiah"), ("jeremiah", "Jeremiah"), ("lamentations", "Lamentations"),
+    ("ezekiel", "Ezekiel"), ("daniel", "Daniel"), ("hosea", "Hosea"),
+    ("joel", "Joel"), ("amos", "Amos"), ("obadiah", "Obadiah"),
+    ("jonah", "Jonah"), ("micah", "Micah"), ("nahum", "Nahum"),
+    ("habakkuk", "Habakkuk"), ("zephaniah", "Zephaniah"), ("haggai", "Haggai"),
+    ("zechariah", "Zechariah"), ("malachi", "Malachi"), ("matthew", "Matthew"),
+    ("mark", "Mark"), ("luke", "Luke"), ("john", "John"), ("acts", "Acts"),
+    ("romans", "Romans"), ("1corinthians", "1 Corinthians"),
+    ("2corinthians", "2 Corinthians"), ("galatians", "Galatians"),
+    ("ephesians", "Ephesians"), ("philippians", "Philippians"),
+    ("colossians", "Colossians"), ("1thessalonians", "1 Thessalonians"),
+    ("2thessalonians", "2 Thessalonians"), ("1timothy", "1 Timothy"),
+    ("2timothy", "2 Timothy"), ("titus", "Titus"), ("philemon", "Philemon"),
+    ("hebrews", "Hebrews"), ("james", "James"), ("1peter", "1 Peter"),
+    ("2peter", "2 Peter"), ("1john", "1 John"), ("2john", "2 John"),
+    ("3john", "3 John"), ("jude", "Jude"), ("revelation", "Revelation"),
 ]
 
-with open("verses.json") as f:
-    results = json.load(f)
+BASE = "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/{}.json"
 
-existing = {(v["book"], v["chapter"], v["verse"]) for v in results}
+def fetch_book(slug, display_name):
+    url = BASE.format(slug)
+    with urllib.request.urlopen(url, timeout=15) as r:
+        raw = json.loads(r.read())
 
-for book, chapter, verse in VERSES:
-    key = (book, chapter, verse)
-    if key in existing:
-        print(f"  SKIP {book} {chapter}:{verse}")
-        continue
-    ref = f"{book}+{chapter}:{verse}".replace(" ", "+")
-    url = f"https://bible-api.com/{ref}?translation=web"
+    verses = {}
+    for item in raw:
+        if item.get("type") not in ("paragraph text", "line text", "block text"):
+            continue
+        ch = item["chapterNumber"]
+        v = item["verseNumber"]
+        key = (ch, v)
+        text = item.get("value", "").strip()
+        if not text:
+            continue
+        if key in verses:
+            verses[key] += " " + text
+        else:
+            verses[key] = text
+
+    results = []
+    for (ch, v), text in sorted(verses.items()):
+        results.append({
+            "book": display_name,
+            "chapter": ch,
+            "verse": v,
+            "text": text.strip(),
+            "translation": "WEB"
+        })
+    return results
+
+all_verses = []
+failed = []
+
+for slug, name in BOOKS:
     try:
-        with urllib.request.urlopen(url, timeout=10) as r:
-            data = json.loads(r.read())
-        text = data["text"].strip().replace("\n", " ")
-        results.append({"book": book, "chapter": chapter, "verse": verse, "text": text, "translation": "WEB"})
-        existing.add(key)
-        print(f"  OK  {book} {chapter}:{verse} — {text[:60]}...")
+        verses = fetch_book(slug, name)
+        all_verses.extend(verses)
+        print(f"  OK  {name:25s} {len(verses):4d} verses  (total: {len(all_verses)})")
     except Exception as e:
-        print(f"  FAIL {book} {chapter}:{verse} — {e}")
-    time.sleep(2)
+        failed.append((name, str(e)))
+        print(f"  FAIL {name}: {e}")
+    time.sleep(0.1)
+
+print(f"\nTotal verses: {len(all_verses)}")
+if failed:
+    print("Failed books:", [f[0] for f in failed])
 
 with open("verses.json", "w") as f:
-    json.dump(results, f, indent=2, ensure_ascii=False)
+    json.dump(all_verses, f, indent=2, ensure_ascii=False)
 
-print(f"\nTotal: {len(results)} verses in verses.json")
+print("verses.json written.")
