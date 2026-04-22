@@ -1,0 +1,43 @@
+{
+  "": {
+    "dependencies": "/Users/frank/bible-verse-app/.build/arm64-apple-macosx/release/BibleVerseApp.build/BibleVerseApp.d",
+    "object": "/Users/frank/bible-verse-app/.build/arm64-apple-macosx/release/BibleVerseApp.build/BibleVerseApp.o",
+    "swift-dependencies": "/Users/frank/bible-verse-app/.build/arm64-apple-macosx/release/BibleVerseApp.build/primary.swiftdeps"
+  },
+  "/Users/frank/bible-verse-app/Sources/BibleVerseApp/AppDelegate.swift": {
+    "object": "/Users/frank/bible-verse-app/.build/arm64-apple-macosx/release/BibleVerseApp.build/AppDelegate.swift.o",
+    "swiftmodule": "/Users/frank/bible-verse-app/.build/arm64-apple-macosx/release/BibleVerseApp.build/AppDelegate~partial.swiftmodule",
+    "swift-dependencies": "/Users/frank/bible-verse-app/.build/arm64-apple-macosx/release/BibleVerseApp.build/AppDelegate.swiftdeps",
+    "diagnostics": "/Users/frank/bible-verse-app/.build/arm64-apple-macosx/release/BibleVerseApp.build/AppDelegate.dia"
+  },
+  "/Users/frank/bible-verse-app/Sources/BibleVerseApp/BibleVerseManager.swift": {
+    "object": "/Users/frank/bible-verse-app/.build/arm64-apple-macosx/release/BibleVerseApp.build/BibleVerseManager.swift.o",
+    "swiftmodule": "/Users/frank/bible-verse-app/.build/arm64-apple-macosx/release/BibleVerseApp.build/BibleVerseManager~partial.swiftmodule",
+    "swift-dependencies": "/Users/frank/bible-verse-app/.build/arm64-apple-macosx/release/BibleVerseApp.build/BibleVerseManager.swiftdeps",
+    "diagnostics": "/Users/frank/bible-verse-app/.build/arm64-apple-macosx/release/BibleVerseApp.build/BibleVerseManager.dia"
+  },
+  "/Users/frank/bible-verse-app/Sources/BibleVerseApp/ContentView.swift": {
+    "object": "/Users/frank/bible-verse-app/.build/arm64-apple-macosx/release/BibleVerseApp.build/ContentView.swift.o",
+    "swiftmodule": "/Users/frank/bible-verse-app/.build/arm64-apple-macosx/release/BibleVerseApp.build/ContentView~partial.swiftmodule",
+    "swift-dependencies": "/Users/frank/bible-verse-app/.build/arm64-apple-macosx/release/BibleVerseApp.build/ContentView.swiftdeps",
+    "diagnostics": "/Users/frank/bible-verse-app/.build/arm64-apple-macosx/release/BibleVerseApp.build/ContentView.dia"
+  },
+  "/Users/frank/bible-verse-app/Sources/BibleVerseApp/StatusBarController.swift": {
+    "object": "/Users/frank/bible-verse-app/.build/arm64-apple-macosx/release/BibleVerseApp.build/StatusBarController.swift.o",
+    "swiftmodule": "/Users/frank/bible-verse-app/.build/arm64-apple-macosx/release/BibleVerseApp.build/StatusBarController~partial.swiftmodule",
+    "swift-dependencies": "/Users/frank/bible-verse-app/.build/arm64-apple-macosx/release/BibleVerseApp.build/StatusBarController.swiftdeps",
+    "diagnostics": "/Users/frank/bible-verse-app/.build/arm64-apple-macosx/release/BibleVerseApp.build/StatusBarController.dia"
+  },
+  "/Users/frank/bible-verse-app/Sources/BibleVerseApp/Verses.swift": {
+    "object": "/Users/frank/bible-verse-app/.build/arm64-apple-macosx/release/BibleVerseApp.build/Verses.swift.o",
+    "swiftmodule": "/Users/frank/bible-verse-app/.build/arm64-apple-macosx/release/BibleVerseApp.build/Verses~partial.swiftmodule",
+    "swift-dependencies": "/Users/frank/bible-verse-app/.build/arm64-apple-macosx/release/BibleVerseApp.build/Verses.swiftdeps",
+    "diagnostics": "/Users/frank/bible-verse-app/.build/arm64-apple-macosx/release/BibleVerseApp.build/Verses.dia"
+  },
+  "/Users/frank/bible-verse-app/Sources/BibleVerseApp/main.swift": {
+    "object": "/Users/frank/bible-verse-app/.build/arm64-apple-macosx/release/BibleVerseApp.build/main.swift.o",
+    "swiftmodule": "/Users/frank/bible-verse-app/.build/arm64-apple-macosx/release/BibleVerseApp.build/main~partial.swiftmodule",
+    "swift-dependencies": "/Users/frank/bible-verse-app/.build/arm64-apple-macosx/release/BibleVerseApp.build/main.swiftdeps",
+    "diagnostics": "/Users/frank/bible-verse-app/.build/arm64-apple-macosx/release/BibleVerseApp.build/main.dia"
+  }
+}
