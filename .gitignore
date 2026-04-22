@@ -1,0 +1,7 @@
+venv/
+__pycache__/
+*.pyc
+.build/
+BibleVerse.app/
+*.egg-info/
+dist/
