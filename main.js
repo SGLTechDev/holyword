@@ -139,6 +139,14 @@ app.whenReady().then(() => {
 
   app.setAppUserModelId('com.frank.holyword');
 
+  // Set Dock icon on macOS using the full-resolution .icns
+  if (process.platform === 'darwin') {
+    const icns = path.join(__dirname, 'assets', 'icon.icns');
+    if (fs.existsSync(icns)) {
+      app.dock.setIcon(nativeImage.createFromPath(icns));
+    }
+  }
+
   createVerseWindow();
   createTray();
 
