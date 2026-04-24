@@ -169,14 +169,6 @@
   },
   {
     "book": "Psalms",
-    "chapter": 27,
-    "verse": 14,
-    "text": "Wait for Yahweh. Be strong, and let your heart take courage. Yes, wait for Yahweh.",
-    "translation": "WEB",
-    "theme": "hope"
-  },
-  {
-    "book": "Psalms",
     "chapter": 40,
     "verse": 1,
     "text": "I waited patiently for Yahweh. He turned to me, and heard my cry.",
@@ -244,6 +236,54 @@
     "chapter": 145,
     "verse": 19,
     "text": "He will fulfill the desire of those who fear him. He also will hear their cry, and will save them.",
+    "translation": "WEB",
+    "theme": "hope"
+  },
+  {
+    "book": "Psalms",
+    "chapter": 16,
+    "verse": 9,
+    "text": "Therefore my heart is glad, and my tongue rejoices. My body shall also dwell in safety.",
+    "translation": "WEB",
+    "theme": "hope"
+  },
+  {
+    "book": "Psalms",
+    "chapter": 16,
+    "verse": 11,
+    "text": "You will show me the path of life. In your presence is fullness of joy. In your right hand there are pleasures forever more.",
+    "translation": "WEB",
+    "theme": "hope"
+  },
+  {
+    "book": "Psalms",
+    "chapter": 23,
+    "verse": 6,
+    "text": "Surely goodness and loving kindness shall follow me all the days of my life, and I will dwell in Yahweh’s house forever.",
+    "translation": "WEB",
+    "theme": "hope"
+  },
+  {
+    "book": "Psalms",
+    "chapter": 25,
+    "verse": 5,
+    "text": "Guide me in your truth, and teach me, For you are the God of my salvation, I wait for you all day long.",
+    "translation": "WEB",
+    "theme": "hope"
+  },
+  {
+    "book": "Psalms",
+    "chapter": 25,
+    "verse": 21,
+    "text": "Let integrity and uprightness preserve me, for I wait for you.",
+    "translation": "WEB",
+    "theme": "hope"
+  },
+  {
+    "book": "Psalms",
+    "chapter": 138,
+    "verse": 8,
+    "text": "Yahweh will fulfill that which concerns me. Your loving kindness, Yahweh, endures forever. Don’t forsake the works of your own hands.",
     "translation": "WEB",
     "theme": "hope"
   },
@@ -408,6 +448,30 @@
     "theme": "hope"
   },
   {
+    "book": "Isaiah",
+    "chapter": 30,
+    "verse": 18,
+    "text": "Therefore Yahweh will wait, that he may be gracious to you; and therefore he will be exalted, that he may have mercy on you, for Yahweh is a God of justice. Blessed are all those who wait for him.",
+    "translation": "WEB",
+    "theme": "hope"
+  },
+  {
+    "book": "Isaiah",
+    "chapter": 42,
+    "verse": 3,
+    "text": "He won’t break a bruised reed. He won’t quench a dimly burning wick. He will faithfully bring justice.",
+    "translation": "WEB",
+    "theme": "hope"
+  },
+  {
+    "book": "Isaiah",
+    "chapter": 53,
+    "verse": 5,
+    "text": "But he was pierced for our transgressions. He was crushed for our iniquities. The punishment that brought our peace was on him; and by his wounds we are healed.",
+    "translation": "WEB",
+    "theme": "hope"
+  },
+  {
     "book": "Philippians",
     "chapter": 1,
     "verse": 6,
@@ -460,6 +524,86 @@
     "chapter": 16,
     "verse": 22,
     "text": "Therefore you now have sorrow, but I will see you again, and your heart will rejoice, and no one will take your joy away from you.",
+    "translation": "WEB",
+    "theme": "hope"
+  },
+  {
+    "book": "John",
+    "chapter": 10,
+    "verse": 28,
+    "text": "I give eternal life to them. They will never perish, and no one will snatch them out of my hand.",
+    "translation": "WEB",
+    "theme": "hope"
+  },
+  {
+    "book": "Ephesians",
+    "chapter": 1,
+    "verse": 3,
+    "text": "Blessed be the God and Father of our Lord Jesus Christ, who has blessed us with every spiritual blessing in the heavenly places in Christ,",
+    "translation": "WEB",
+    "theme": "hope"
+  },
+  {
+    "book": "Ephesians",
+    "chapter": 1,
+    "verse": 18,
+    "text": "having the eyes of your hearts enlightened, that you may know what is the hope of his calling, and what are the riches of the glory of his inheritance in the saints,",
+    "translation": "WEB",
+    "theme": "hope"
+  },
+  {
+    "book": "Ephesians",
+    "chapter": 3,
+    "verse": 20,
+    "text": "Now to him who is able to do exceedingly abundantly above all that we ask or think, according to the power that works in us,",
+    "translation": "WEB",
+    "theme": "hope"
+  },
+  {
+    "book": "1 Peter",
+    "chapter": 1,
+    "verse": 3,
+    "text": "Blessed be the God and Father of our Lord Jesus Christ, who according to his great mercy caused us to be born again to a living hope through the resurrection of Jesus Christ from the dead,",
+    "translation": "WEB",
+    "theme": "hope"
+  },
+  {
+    "book": "1 Peter",
+    "chapter": 1,
+    "verse": 4,
+    "text": "to an incorruptible and undefiled inheritance that doesn’t fade away, reserved in Heaven for you,",
+    "translation": "WEB",
+    "theme": "hope"
+  },
+  {
+    "book": "1 Peter",
+    "chapter": 1,
+    "verse": 8,
+    "text": "whom, not having known, you love. In him, though now you don’t see him, yet believing, you rejoice greatly with joy that is unspeakable and full of glory,",
+    "translation": "WEB",
+    "theme": "hope"
+  },
+  {
+    "book": "1 Peter",
+    "chapter": 1,
+    "verse": 13,
+    "text": "Therefore prepare your minds for action. Be sober, and set your hope fully on the grace that will be brought to you at the revelation of Jesus Christ—",
+    "translation": "WEB",
+    "theme": "hope"
+  },
+  {
+    "book": "1 John",
+    "chapter": 5,
+    "verse": 11,
+    "text": "The testimony is this, that God gave to us eternal life, and this life is in his Son.",
+    "translation": "WEB",
+    "theme": "hope"
+  },
+  {
+    "book": "1 John",
+    "chapter": 5,
+    "verse": 13,
+    "text": "These things I have written to you who believe in the name of the Son of God, that you may know that you have eternal life, and that you may continue to believe in the name of the Son of God.",
     "translation": "WEB",
     "theme": "hope"
   },
@@ -545,6 +689,14 @@
   },
   {
     "book": "Psalms",
+    "chapter": 62,
+    "verse": 1,
+    "text": "My soul rests in God alone. My salvation is from him.",
+    "translation": "WEB",
+    "theme": "peace"
+  },
+  {
+    "book": "Psalms",
     "chapter": 72,
     "verse": 7,
     "text": "In his days, the righteous shall flourish, and abundance of peace, until the moon is no more.",
@@ -617,14 +769,6 @@
   },
   {
     "book": "Psalms",
-    "chapter": 62,
-    "verse": 1,
-    "text": "My soul rests in God alone. My salvation is from him.",
-    "translation": "WEB",
-    "theme": "peace"
-  },
-  {
-    "book": "Psalms",
     "chapter": 55,
     "verse": 18,
     "text": "He has redeemed my soul in peace from the battle that was against me, although there are many who oppose me.",
@@ -636,6 +780,30 @@
     "chapter": 147,
     "verse": 3,
     "text": "He heals the broken in heart, and binds up their wounds.",
+    "translation": "WEB",
+    "theme": "peace"
+  },
+  {
+    "book": "Psalms",
+    "chapter": 94,
+    "verse": 18,
+    "text": "When I said, “My foot is slipping!” Your loving kindness, Yahweh, held me up.",
+    "translation": "WEB",
+    "theme": "peace"
+  },
+  {
+    "book": "Psalms",
+    "chapter": 94,
+    "verse": 19,
+    "text": "In the multitude of my thoughts within me, your comforts delight my soul.",
+    "translation": "WEB",
+    "theme": "peace"
+  },
+  {
+    "book": "Psalms",
+    "chapter": 18,
+    "verse": 19,
+    "text": "He brought me out also into a large place. He delivered me, because he delighted in me.",
     "translation": "WEB",
     "theme": "peace"
   },
@@ -668,6 +836,14 @@
     "chapter": 16,
     "verse": 7,
     "text": "When a man’s ways please Yahweh, he makes even his enemies to be at peace with him.",
+    "translation": "WEB",
+    "theme": "peace"
+  },
+  {
+    "book": "Proverbs",
+    "chapter": 17,
+    "verse": 22,
+    "text": "A cheerful heart makes good medicine, but a crushed spirit dries up the bones.",
     "translation": "WEB",
     "theme": "peace"
   },
@@ -836,6 +1012,38 @@
     "chapter": 20,
     "verse": 21,
     "text": "Jesus therefore said to them again, “Peace be to you. As the Father has sent me, even so I send you.”",
+    "translation": "WEB",
+    "theme": "peace"
+  },
+  {
+    "book": "Ephesians",
+    "chapter": 2,
+    "verse": 14,
+    "text": "For he is our peace, who made both one, and broke down the middle wall of separation,",
+    "translation": "WEB",
+    "theme": "peace"
+  },
+  {
+    "book": "1 Peter",
+    "chapter": 5,
+    "verse": 7,
+    "text": "casting all your worries on him, because he cares for you.",
+    "translation": "WEB",
+    "theme": "peace"
+  },
+  {
+    "book": "1 John",
+    "chapter": 3,
+    "verse": 19,
+    "text": "And by this we know that we are of the truth, and persuade our hearts before him,",
+    "translation": "WEB",
+    "theme": "peace"
+  },
+  {
+    "book": "1 John",
+    "chapter": 3,
+    "verse": 20,
+    "text": "because if our heart condemns us, God is greater than our heart, and knows all things.",
     "translation": "WEB",
     "theme": "peace"
   },
@@ -1009,14 +1217,6 @@
   },
   {
     "book": "Psalms",
-    "chapter": 19,
-    "verse": 14,
-    "text": "Let the words of my mouth and the meditation of my heart be acceptable in your sight, Yahweh, my rock, and my redeemer.",
-    "translation": "WEB",
-    "theme": "strength"
-  },
-  {
-    "book": "Psalms",
     "chapter": 143,
     "verse": 8,
     "text": "Cause me to hear your loving kindness in the morning, for I trust in you. Cause me to know the way in which I should walk, for I lift up my soul to you.",
@@ -1056,6 +1256,30 @@
     "theme": "strength"
   },
   {
+    "book": "Psalms",
+    "chapter": 84,
+    "verse": 11,
+    "text": "For Yahweh God is a sun and a shield. Yahweh will give grace and glory. He withholds no good thing from those who walk blamelessly.",
+    "translation": "WEB",
+    "theme": "strength"
+  },
+  {
+    "book": "Psalms",
+    "chapter": 8,
+    "verse": 1,
+    "text": "Yahweh, our Lord, how majestic is your name in all the earth! You have set your glory above the heavens!",
+    "translation": "WEB",
+    "theme": "strength"
+  },
+  {
+    "book": "Psalms",
+    "chapter": 19,
+    "verse": 14,
+    "text": "Let the words of my mouth and the meditation of my heart be acceptable in your sight, Yahweh, my rock, and my redeemer.",
+    "translation": "WEB",
+    "theme": "strength"
+  },
+  {
     "book": "Proverbs",
     "chapter": 18,
     "verse": 10,
@@ -1076,6 +1300,14 @@
     "chapter": 31,
     "verse": 25,
     "text": "Strength and dignity are her clothing. She laughs at the time to come.",
+    "translation": "WEB",
+    "theme": "strength"
+  },
+  {
+    "book": "Proverbs",
+    "chapter": 14,
+    "verse": 27,
+    "text": "The fear of Yahweh is a fountain of life, turning people from the snares of death.",
     "translation": "WEB",
     "theme": "strength"
   },
@@ -1137,6 +1369,14 @@
   },
   {
     "book": "Isaiah",
+    "chapter": 46,
+    "verse": 4,
+    "text": "Even to old age I am he, and even to gray hairs I will carry you. I have made, and I will bear. Yes, I will carry, and will deliver.",
+    "translation": "WEB",
+    "theme": "strength"
+  },
+  {
+    "book": "Isaiah",
     "chapter": 49,
     "verse": 5,
     "text": "Now Yahweh, he who formed me from the womb to be his servant, says to bring Jacob again to him, and to gather Israel to him, for I am honorable in Yahweh’s eyes, and my God has become my strength.",
@@ -1188,6 +1428,46 @@
     "chapter": 10,
     "verse": 10,
     "text": "The thief only comes to steal, kill, and destroy. I came that they may have life, and may have it abundantly.",
+    "translation": "WEB",
+    "theme": "strength"
+  },
+  {
+    "book": "Ephesians",
+    "chapter": 3,
+    "verse": 16,
+    "text": "that he would grant you, according to the riches of his glory, that you may be strengthened with power through his Spirit in the inner person,",
+    "translation": "WEB",
+    "theme": "strength"
+  },
+  {
+    "book": "Ephesians",
+    "chapter": 6,
+    "verse": 10,
+    "text": "Finally, be strong in the Lord, and in the strength of his might.",
+    "translation": "WEB",
+    "theme": "strength"
+  },
+  {
+    "book": "Ephesians",
+    "chapter": 6,
+    "verse": 11,
+    "text": "Put on the whole armor of God, that you may be able to stand against the wiles of the devil.",
+    "translation": "WEB",
+    "theme": "strength"
+  },
+  {
+    "book": "Ephesians",
+    "chapter": 6,
+    "verse": 13,
+    "text": "Therefore put on the whole armor of God, that you may be able to withstand in the evil day, and having done all, to stand.",
+    "translation": "WEB",
+    "theme": "strength"
+  },
+  {
+    "book": "1 Peter",
+    "chapter": 5,
+    "verse": 10,
+    "text": "But may the God of all grace, who called you to his eternal glory by Christ Jesus, after you have suffered a little while, perfect, establish, strengthen, and settle you.",
     "translation": "WEB",
     "theme": "strength"
   },
@@ -1600,6 +1880,110 @@
     "theme": "love"
   },
   {
+    "book": "Ephesians",
+    "chapter": 3,
+    "verse": 17,
+    "text": "that Christ may dwell in your hearts through faith, to the end that you, being rooted and grounded in love,",
+    "translation": "WEB",
+    "theme": "love"
+  },
+  {
+    "book": "Ephesians",
+    "chapter": 3,
+    "verse": 19,
+    "text": "and to know Christ’s love which surpasses knowledge, that you may be filled with all the fullness of God.",
+    "translation": "WEB",
+    "theme": "love"
+  },
+  {
+    "book": "Ephesians",
+    "chapter": 5,
+    "verse": 2,
+    "text": "Walk in love, even as Christ also loved us and gave himself up for us, an offering and a sacrifice to God for a sweet-smelling fragrance.",
+    "translation": "WEB",
+    "theme": "love"
+  },
+  {
+    "book": "1 John",
+    "chapter": 3,
+    "verse": 1,
+    "text": "See how great a love the Father has given to us, that we should be called children of God! For this cause the world doesn’t know us, because it didn’t know him.",
+    "translation": "WEB",
+    "theme": "love"
+  },
+  {
+    "book": "1 John",
+    "chapter": 3,
+    "verse": 16,
+    "text": "By this we know love, because he laid down his life for us. And we ought to lay down our lives for the brothers.",
+    "translation": "WEB",
+    "theme": "love"
+  },
+  {
+    "book": "1 John",
+    "chapter": 4,
+    "verse": 7,
+    "text": "Beloved, let’s love one another, for love is of God; and everyone who loves has been born of God, and knows God.",
+    "translation": "WEB",
+    "theme": "love"
+  },
+  {
+    "book": "1 John",
+    "chapter": 4,
+    "verse": 8,
+    "text": "He who doesn’t love doesn’t know God, for God is love.",
+    "translation": "WEB",
+    "theme": "love"
+  },
+  {
+    "book": "1 John",
+    "chapter": 4,
+    "verse": 9,
+    "text": "By this God’s love was revealed in us, that God has sent his one and only Son into the world that we might live through him.",
+    "translation": "WEB",
+    "theme": "love"
+  },
+  {
+    "book": "1 John",
+    "chapter": 4,
+    "verse": 10,
+    "text": "In this is love, not that we loved God, but that he loved us, and sent his Son as the atoning sacrifice for our sins.",
+    "translation": "WEB",
+    "theme": "love"
+  },
+  {
+    "book": "1 John",
+    "chapter": 4,
+    "verse": 11,
+    "text": "Beloved, if God loved us in this way, we also ought to love one another.",
+    "translation": "WEB",
+    "theme": "love"
+  },
+  {
+    "book": "1 John",
+    "chapter": 4,
+    "verse": 16,
+    "text": "We know and have believed the love which God has for us. God is love, and he who remains in love remains in God, and God remains in him.",
+    "translation": "WEB",
+    "theme": "love"
+  },
+  {
+    "book": "1 John",
+    "chapter": 4,
+    "verse": 18,
+    "text": "There is no fear in love; but perfect love casts out fear, because fear has punishment. He who fears is not made perfect in love.",
+    "translation": "WEB",
+    "theme": "love"
+  },
+  {
+    "book": "1 John",
+    "chapter": 4,
+    "verse": 19,
+    "text": "We love him, because he first loved us.",
+    "translation": "WEB",
+    "theme": "love"
+  },
+  {
     "book": "Psalms",
     "chapter": 9,
     "verse": 10,
@@ -1808,6 +2192,46 @@
     "theme": "faith"
   },
   {
+    "book": "Psalms",
+    "chapter": 25,
+    "verse": 1,
+    "text": "To you, Yahweh, I lift up my soul.",
+    "translation": "WEB",
+    "theme": "faith"
+  },
+  {
+    "book": "Psalms",
+    "chapter": 25,
+    "verse": 2,
+    "text": "My God, I have trusted in you. Don’t let me be shamed. Don’t let my enemies triumph over me.",
+    "translation": "WEB",
+    "theme": "faith"
+  },
+  {
+    "book": "Psalms",
+    "chapter": 37,
+    "verse": 23,
+    "text": "A man’s steps are established by Yahweh. He delights in his way.",
+    "translation": "WEB",
+    "theme": "faith"
+  },
+  {
+    "book": "Psalms",
+    "chapter": 37,
+    "verse": 24,
+    "text": "Though he stumble, he shall not fall, for Yahweh holds him up with his hand.",
+    "translation": "WEB",
+    "theme": "faith"
+  },
+  {
+    "book": "Psalms",
+    "chapter": 100,
+    "verse": 3,
+    "text": "Know that Yahweh, he is God. It is he who has made us, and we are his. We are his people, and the sheep of his pasture.",
+    "translation": "WEB",
+    "theme": "faith"
+  },
+  {
     "book": "Proverbs",
     "chapter": 3,
     "verse": 5,
@@ -2012,6 +2436,70 @@
     "chapter": 20,
     "verse": 29,
     "text": "Jesus said to him, “Because you have seen me, you have believed. Blessed are those who have not seen, and have believed.”",
+    "translation": "WEB",
+    "theme": "faith"
+  },
+  {
+    "book": "Ephesians",
+    "chapter": 2,
+    "verse": 8,
+    "text": "for by grace you have been saved through faith, and that not of yourselves; it is the gift of God,",
+    "translation": "WEB",
+    "theme": "faith"
+  },
+  {
+    "book": "Ephesians",
+    "chapter": 2,
+    "verse": 9,
+    "text": "not of works, that no one would boast.",
+    "translation": "WEB",
+    "theme": "faith"
+  },
+  {
+    "book": "Ephesians",
+    "chapter": 2,
+    "verse": 10,
+    "text": "For we are his workmanship, created in Christ Jesus for good works, which God prepared before that we would walk in them.",
+    "translation": "WEB",
+    "theme": "faith"
+  },
+  {
+    "book": "1 John",
+    "chapter": 4,
+    "verse": 4,
+    "text": "You are of God, little children, and have overcome them; because greater is he who is in you than he who is in the world.",
+    "translation": "WEB",
+    "theme": "faith"
+  },
+  {
+    "book": "1 John",
+    "chapter": 5,
+    "verse": 4,
+    "text": "For whatever is born of God overcomes the world. This is the victory that has overcome the world: your faith.",
+    "translation": "WEB",
+    "theme": "faith"
+  },
+  {
+    "book": "1 John",
+    "chapter": 5,
+    "verse": 14,
+    "text": "This is the boldness which we have toward him, that if we ask anything according to his will, he listens to us.",
+    "translation": "WEB",
+    "theme": "faith"
+  },
+  {
+    "book": "1 Peter",
+    "chapter": 1,
+    "verse": 5,
+    "text": "who by the power of God are guarded through faith for a salvation ready to be revealed in the last time.",
+    "translation": "WEB",
+    "theme": "faith"
+  },
+  {
+    "book": "1 Peter",
+    "chapter": 1,
+    "verse": 7,
+    "text": "that the proof of your faith, which is more precious than gold that perishes even though it is tested by fire, may be found to result in praise, glory, and honor at the revelation of Jesus Christ—",
     "translation": "WEB",
     "theme": "faith"
   },
@@ -2288,6 +2776,38 @@
     "theme": "courage"
   },
   {
+    "book": "Psalms",
+    "chapter": 57,
+    "verse": 1,
+    "text": "Be merciful to me, God, be merciful to me, for my soul takes refuge in you. Yes, in the shadow of your wings, I will take refuge, until disaster has passed.",
+    "translation": "WEB",
+    "theme": "courage"
+  },
+  {
+    "book": "Psalms",
+    "chapter": 18,
+    "verse": 6,
+    "text": "In my distress I called on Yahweh, and cried to my God. He heard my voice out of his temple. My cry before him came into his ears.",
+    "translation": "WEB",
+    "theme": "courage"
+  },
+  {
+    "book": "Psalms",
+    "chapter": 37,
+    "verse": 24,
+    "text": "Though he stumble, he shall not fall, for Yahweh holds him up with his hand.",
+    "translation": "WEB",
+    "theme": "courage"
+  },
+  {
+    "book": "Psalms",
+    "chapter": 37,
+    "verse": 25,
+    "text": "I have been young, and now am old, yet I have not seen the righteous forsaken, nor his children begging for bread.",
+    "translation": "WEB",
+    "theme": "courage"
+  },
+  {
     "book": "Proverbs",
     "chapter": 3,
     "verse": 25,
@@ -2444,6 +2964,54 @@
     "chapter": 16,
     "verse": 33,
     "text": "I have told you these things, that in me you may have peace. In the world you have trouble; but cheer up! I have overcome the world.”",
+    "translation": "WEB",
+    "theme": "courage"
+  },
+  {
+    "book": "1 Peter",
+    "chapter": 3,
+    "verse": 14,
+    "text": "But even if you should suffer for righteousness’ sake, you are blessed. “Don’t fear what they fear, neither be troubled.”",
+    "translation": "WEB",
+    "theme": "courage"
+  },
+  {
+    "book": "1 Peter",
+    "chapter": 4,
+    "verse": 13,
+    "text": "But because you are partakers of Christ’s sufferings, rejoice, that at the revelation of his glory you also may rejoice with exceeding joy.",
+    "translation": "WEB",
+    "theme": "courage"
+  },
+  {
+    "book": "1 Peter",
+    "chapter": 5,
+    "verse": 6,
+    "text": "Humble yourselves therefore under the mighty hand of God, that he may exalt you in due time,",
+    "translation": "WEB",
+    "theme": "courage"
+  },
+  {
+    "book": "1 Peter",
+    "chapter": 5,
+    "verse": 7,
+    "text": "casting all your worries on him, because he cares for you.",
+    "translation": "WEB",
+    "theme": "courage"
+  },
+  {
+    "book": "1 John",
+    "chapter": 3,
+    "verse": 21,
+    "text": "Beloved, if our hearts don’t condemn us, we have boldness toward God;",
+    "translation": "WEB",
+    "theme": "courage"
+  },
+  {
+    "book": "1 John",
+    "chapter": 4,
+    "verse": 18,
+    "text": "There is no fear in love; but perfect love casts out fear, because fear has punishment. He who fears is not made perfect in love.",
     "translation": "WEB",
     "theme": "courage"
   }
