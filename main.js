@@ -12,6 +12,7 @@ let verses = [];
 let themePool = {};
 let verseWindow = null;
 let tray = null;
+let isQuitting = false;
 
 const FALLBACK_VERSE = {
   text: 'For God so loved the world, that he gave his only begotten Son, that whoever believes in him should not perish, but have eternal life.',
@@ -62,6 +63,7 @@ function createVerseWindow() {
   });
 
   verseWindow.on('close', (e) => {
+    if (isQuitting) return;
     e.preventDefault();
     verseWindow.hide();
   });
@@ -122,7 +124,7 @@ function createTray() {
       click(item) { app.setLoginItemSettings({ openAtLogin: item.checked }); },
     },
     { type: 'separator' },
-    { label: 'Quit HolyWord', role: 'quit' },
+    { label: 'Quit HolyWord', click: () => { isQuitting = true; app.quit(); } },
   ]);
 
   tray.setContextMenu(menu);
@@ -159,9 +161,8 @@ app.whenReady().then(() => {
   app.on('window-all-closed', (e) => e.preventDefault());
 });
 
-app.on('will-quit', () => {
-  globalShortcut.unregisterAll();
-});
+app.on('before-quit', () => { isQuitting = true; });
+app.on('will-quit', () => { globalShortcut.unregisterAll(); });
 
 ipcMain.on('hide-window', () => {
   if (verseWindow) verseWindow.hide();
