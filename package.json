@@ -17,7 +17,7 @@
       "preload.js",
       "verse-themes.js",
       "renderer/**/*",
-      "assets/**/*",
+      "assets/**",
       "verses.json"
     ],
     "mac": {

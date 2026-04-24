@@ -101,14 +101,18 @@ function showVerse(daily = false) {
 }
 
 function createTray() {
-  let iconPath = path.join(__dirname, 'assets', 'icon.png');
-  if (process.platform === 'win32') {
+  let icon;
+  if (process.platform === 'darwin') {
+    // Template image: black cross on transparent, auto-adapts to light/dark menu bar
+    const trayPath = path.join(__dirname, 'assets', 'trayTemplate.png');
+    icon = nativeImage.createFromPath(trayPath);
+    icon.setTemplateImage(true);
+  } else if (process.platform === 'win32') {
     const ico = path.join(__dirname, 'assets', 'icon.ico');
-    if (fs.existsSync(ico)) iconPath = ico;
+    icon = nativeImage.createFromPath(fs.existsSync(ico) ? ico : path.join(__dirname, 'assets', 'icon.png'));
+  } else {
+    icon = nativeImage.createFromPath(path.join(__dirname, 'assets', 'icon.png'));
   }
-
-  const icon = nativeImage.createFromPath(iconPath);
-  if (process.platform === 'darwin') icon.setTemplateImage(true);
 
   tray = new Tray(icon);
   tray.setToolTip('HolyWord');
