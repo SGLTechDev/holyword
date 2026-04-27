@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>HolyWord — Search</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background: transparent;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      overflow: hidden;
+      -webkit-app-region: drag;
+    }
+
+    .card {
+      position: fixed;
+      inset: 0;
+      padding: 3px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #c8841a 0%, #e8a030 40%, #c06010 100%);
+    }
+
+    .inner {
+      width: 100%;
+      height: 100%;
+      background: #1c1108;
+      border-radius: 13px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .header {
+      padding: 14px 20px 10px;
+      display: flex;
+      align-items: center;
+      border-bottom: 1px solid #2a1e0a;
+      -webkit-app-region: drag;
+      flex-shrink: 0;
+    }
+
+    .title {
+      font-size: 13px;
+      font-weight: 700;
+      color: #d4882a;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .close-btn {
+      margin-left: auto;
+      background: transparent;
+      border: none;
+      color: #5a3a1a;
+      font-size: 16px;
+      cursor: pointer;
+      padding: 2px 8px;
+      border-radius: 6px;
+      line-height: 1;
+      -webkit-app-region: no-drag;
+    }
+    .close-btn:hover { color: #d4882a; }
+
+    .search-row {
+      padding: 10px 14px 6px;
+      flex-shrink: 0;
+      -webkit-app-region: no-drag;
+    }
+
+    .search-input {
+      width: 100%;
+      background: #2a1e0a;
+      border: 1px solid #3a2a14;
+      border-radius: 10px;
+      color: #fff8ee;
+      font-size: 15px;
+      padding: 8px 14px;
+      outline: none;
+      font-family: Georgia, serif;
+    }
+    .search-input::placeholder { color: #4a3010; }
+    .search-input:focus { border-color: #d4882a; }
+
+    .count-label {
+      font-size: 10px;
+      color: #5a3a1a;
+      padding: 2px 14px 4px;
+      flex-shrink: 0;
+      -webkit-app-region: no-drag;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .results {
+      flex: 1;
+      overflow-y: auto;
+      padding: 0 8px 10px;
+      -webkit-app-region: no-drag;
+    }
+
+    .results::-webkit-scrollbar { width: 4px; }
+    .results::-webkit-scrollbar-track { background: transparent; }
+    .results::-webkit-scrollbar-thumb { background: #3a2a14; border-radius: 4px; }
+
+    .result-item {
+      background: #221506;
+      border: 1px solid #2a1e0a;
+      border-radius: 10px;
+      padding: 10px 13px;
+      margin: 3px 0;
+      cursor: default;
+      transition: border-color 0.12s;
+    }
+    .result-item:hover { border-color: #7a4a1a; }
+
+    .result-ref {
+      font-size: 11px;
+      font-weight: 700;
+      color: #d4882a;
+      letter-spacing: 0.06em;
+      margin-bottom: 3px;
+    }
+
+    .result-text {
+      font-size: 13px;
+      color: #c8a060;
+      line-height: 1.45;
+      font-style: italic;
+      font-family: Georgia, serif;
+    }
+
+    .result-theme {
+      display: inline-block;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #1c1108;
+      background: linear-gradient(90deg, #e8a030, #f0c060);
+      padding: 2px 8px;
+      border-radius: 10px;
+      margin-top: 5px;
+    }
+
+    .empty-msg {
+      text-align: center;
+      color: #4a3010;
+      font-size: 13px;
+      padding: 50px 20px;
+      font-style: italic;
+    }
+
+    mark {
+      background: rgba(240, 160, 48, 0.3);
+      color: inherit;
+      border-radius: 2px;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="inner">
+      <div class="header">
+        <span class="title">Search Verses</span>
+        <button class="close-btn" id="close-btn">✕</button>
+      </div>
+      <div class="search-row">
+        <input type="text" class="search-input" id="search-input"
+               placeholder="Search by keyword, book, or reference…" />
+      </div>
+      <div class="count-label" id="count-label"></div>
+      <div class="results" id="results">
+        <div class="empty-msg" id="placeholder">Type to search curated Bible verses</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const searchInput = document.getElementById('search-input');
+    const results     = document.getElementById('results');
+    const countLabel  = document.getElementById('count-label');
+    const closeBtn    = document.getElementById('close-btn');
+
+    let totalVerses = 377;
+
+    closeBtn.addEventListener('click', () => window.holyword.hide());
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') window.holyword.hide();
+    });
+
+    function escapeHtml(str) {
+      return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    function highlight(text, query) {
+      const safe = escapeHtml(text);
+      if (!query) return safe;
+      const escaped = query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      return safe.replace(new RegExp(escaped, 'gi'), m => `<mark>${m}</mark>`);
+    }
+
+    let debounceTimer;
+    searchInput.addEventListener('input', () => {
+      clearTimeout(debounceTimer);
+      debounceTimer = setTimeout(doSearch, 160);
+    });
+
+    async function doSearch() {
+      const q = searchInput.value.trim();
+      if (q.length < 2) {
+        results.innerHTML = `<div class="empty-msg">Type at least 2 characters to search</div>`;
+        countLabel.textContent = '';
+        return;
+      }
+
+      const hits = await window.holyword.searchVerses(q);
+
+      if (hits.length === 0) {
+        results.innerHTML = '<div class="empty-msg">No verses found</div>';
+        countLabel.textContent = '';
+        return;
+      }
+
+      countLabel.textContent = `${hits.length} result${hits.length !== 1 ? 's' : ''}`;
+      results.innerHTML = hits.map(v => `
+        <div class="result-item">
+          <div class="result-ref">${escapeHtml(v.book)} ${v.chapter}:${v.verse}</div>
+          <div class="result-text">${highlight(v.text, q)}</div>
+          ${v.theme ? `<span class="result-theme">${escapeHtml(v.theme)}</span>` : ''}
+        </div>
+      `).join('');
+    }
+
+    window.holyword.onSearchOpened(({ totalVerses: n }) => {
+      totalVerses = n || 377;
+      searchInput.value = '';
+      results.innerHTML = `<div class="empty-msg">Type to search ${totalVerses} curated Bible verses</div>`;
+      countLabel.textContent = '';
+      setTimeout(() => searchInput.focus(), 60);
+    });
+  </script>
+</body>
+</html>

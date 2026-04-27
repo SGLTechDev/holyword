@@ -48,9 +48,17 @@
       justify-content: center;
       background: #1c1108;
       border-radius: 13px;
-      padding: 36px 48px 24px;
-      gap: 14px;
+      padding: 24px 48px 18px;
+      gap: 11px;
       -webkit-app-region: drag;
+    }
+
+    /* Top row */
+    .top-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      -webkit-app-region: no-drag;
     }
 
     .theme-badge {
@@ -63,18 +71,33 @@
       background: linear-gradient(90deg, #e8a030, #f0c060);
       padding: 3px 14px;
       border-radius: 20px;
-      opacity: 0.92;
     }
 
+    .streak-badge {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      color: #f0c060;
+      background: rgba(240,192,96,0.12);
+      border: 1px solid rgba(240,192,96,0.28);
+      padding: 3px 10px;
+      border-radius: 20px;
+      display: none;
+    }
+
+    .streak-badge.visible { display: inline-block; }
+
+    /* Verse */
     .verse-text {
       color: #fff8ee;
-      font-size: 22px;
+      font-size: 21px;
       font-weight: 400;
       font-style: italic;
       text-align: center;
       line-height: 1.55;
-      max-width: 640px;
+      max-width: 660px;
       letter-spacing: 0.01em;
+      min-height: 60px;
     }
 
     .verse-ref {
@@ -86,72 +109,114 @@
       letter-spacing: 0.04em;
     }
 
+    /* Translation pills */
+    .translations {
+      display: flex;
+      gap: 5px;
+      -webkit-app-region: no-drag;
+    }
+
+    .trans-btn {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: #5a3a1a;
+      background: transparent;
+      border: 1px solid #2a1e0a;
+      padding: 2px 10px;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .trans-btn:hover { border-color: #d4882a; color: #d4882a; }
+    .trans-btn.active { background: #d4882a; border-color: #d4882a; color: #1c1108; }
+
+    /* Bottom row */
+    .bottom-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      -webkit-app-region: no-drag;
+    }
+
     .hint {
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
       color: #3a2a14;
       font-size: 10px;
-      text-align: center;
       letter-spacing: 0.06em;
       text-transform: uppercase;
-      -webkit-app-region: no-drag;
     }
+
+    .bookmark-btn {
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      font-size: 17px;
+      padding: 1px 5px;
+      border-radius: 6px;
+      line-height: 1;
+      transition: transform 0.12s;
+      color: #d4882a;
+    }
+
+    .bookmark-btn:hover { transform: scale(1.25); }
   </style>
 </head>
 <body>
   <div class="card" id="card">
     <div class="inner">
-      <div class="theme-badge" id="theme-badge">Hope</div>
+      <div class="top-row">
+        <div class="theme-badge" id="theme-badge">Hope</div>
+        <div class="streak-badge" id="streak-badge">🔥 1-day streak</div>
+      </div>
       <p class="verse-text" id="verse-text"></p>
       <p class="verse-ref"  id="verse-ref"></p>
-      <p class="hint">press any key or click to dismiss</p>
+      <div class="translations" id="translations">
+        <button class="trans-btn active" data-trans="WEB">WEB</button>
+        <button class="trans-btn"        data-trans="KJV">KJV</button>
+        <button class="trans-btn"        data-trans="NIV">NIV</button>
+        <button class="trans-btn"        data-trans="ESV">ESV</button>
+      </div>
+      <div class="bottom-row">
+        <p class="hint">any key / click to dismiss &nbsp;·&nbsp; ⌘⌥S search &nbsp;·&nbsp; ⌘⌥K bookmarks</p>
+        <button class="bookmark-btn" id="bookmark-btn" title="Bookmark this verse">☆</button>
+      </div>
     </div>
   </div>
 
   <script>
-    const card       = document.getElementById('card');
-    const verseText  = document.getElementById('verse-text');
-    const verseRef   = document.getElementById('verse-ref');
-    const themeBadge = document.getElementById('theme-badge');
+    const card        = document.getElementById('card');
+    const verseText   = document.getElementById('verse-text');
+    const verseRef    = document.getElementById('verse-ref');
+    const themeBadge  = document.getElementById('theme-badge');
+    const streakBadge = document.getElementById('streak-badge');
+    const bookmarkBtn = document.getElementById('bookmark-btn');
 
-    const HISTORY_KEY   = 'holyword_shown_verses';
-    const REPEAT_DAYS   = 30;
-    const MS_PER_DAY    = 86400000;
+    let currentVerse = null;
+    let currentTranslation = 'WEB';
+    let originalText = '';
 
-    // --- localStorage history helpers ---
+    // ─── localStorage history (30-day dedup) ──────────────────────────────
+    const HISTORY_KEY = 'holyword_shown_verses';
+    const REPEAT_DAYS = 30;
+    const MS_PER_DAY  = 86400000;
+
     function loadHistory() {
-      try {
-        const raw = localStorage.getItem(HISTORY_KEY);
-        return raw ? JSON.parse(raw) : [];
-      } catch { return []; }
+      try { return JSON.parse(localStorage.getItem(HISTORY_KEY) || '[]'); } catch { return []; }
     }
-
-    function saveHistory(history) {
-      try { localStorage.setItem(HISTORY_KEY, JSON.stringify(history)); } catch {}
+    function saveHistory(h) {
+      try { localStorage.setItem(HISTORY_KEY, JSON.stringify(h)); } catch {}
     }
-
-    function pruneHistory(history) {
+    function recordShown(key) {
       const cutoff = Date.now() - REPEAT_DAYS * MS_PER_DAY;
-      return history.filter(e => e.ts > cutoff);
+      let h = loadHistory().filter(e => e.ts > cutoff);
+      h.push({ key, ts: Date.now() });
+      saveHistory(h);
     }
 
-    function recordShown(verseKey) {
-      let history = pruneHistory(loadHistory());
-      history.push({ key: verseKey, ts: Date.now() });
-      saveHistory(history);
-    }
-
-    function recentKeys() {
-      return new Set(pruneHistory(loadHistory()).map(e => e.key));
-    }
-
-    // All verses, received from main once at startup
-    let allVerses = [];
-
-    window.holyword.onLoadVerses((verses) => {
-      allVerses = verses;
-    });
-
-    // --- dismiss ---
+    // ─── Dismiss ──────────────────────────────────────────────────────────
     function dismiss() {
       card.classList.add('hiding');
       card.addEventListener('animationend', () => {
@@ -160,30 +225,87 @@
       }, { once: true });
     }
 
-    document.addEventListener('keydown', dismiss);
-    card.addEventListener('click', dismiss);
+    document.addEventListener('keydown', (e) => {
+      if (!e.target.closest('button')) dismiss();
+    });
 
-    // --- re-trigger fade-in animation ---
+    card.addEventListener('click', (e) => {
+      if (!e.target.closest('button')) dismiss();
+    });
+
+    // ─── Fade-in re-trigger ───────────────────────────────────────────────
     function triggerFadeIn() {
       card.classList.remove('hiding');
       card.style.animation = 'none';
-      card.offsetHeight; // reflow
+      card.offsetHeight; // force reflow
       card.style.animation = '';
     }
 
-    // --- receive verse data from main ---
+    // ─── Translation toggle ───────────────────────────────────────────────
+    document.querySelectorAll('.trans-btn').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        const trans = btn.dataset.trans;
+        if (trans === currentTranslation || !currentVerse) return;
+
+        document.querySelectorAll('.trans-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentTranslation = trans;
+
+        if (trans === 'WEB') {
+          verseText.textContent = originalText;
+          return;
+        }
+
+        verseText.textContent = 'Fetching…';
+        const result = await window.holyword.fetchTranslation(currentVerse, trans);
+        if (currentTranslation === trans) {
+          verseText.textContent = result.text || 'Translation unavailable';
+        }
+      });
+    });
+
+    // ─── Bookmark ─────────────────────────────────────────────────────────
+    bookmarkBtn.addEventListener('click', async () => {
+      if (!currentVerse) return;
+      const added = await window.holyword.toggleBookmark(currentVerse, 'gold');
+      bookmarkBtn.textContent = added ? '★' : '☆';
+      bookmarkBtn.title = added ? 'Remove bookmark' : 'Bookmark this verse';
+    });
+
+    // ─── Receive verse from main ──────────────────────────────────────────
     window.holyword.onShowVerse((data) => {
-      const { text, ref, themeLabel, verseKey, daily } = data;
+      const { text, ref, themeLabel, verseKey, daily, streak, bookmarked, verseObj } = data;
+
+      currentVerse = verseObj;
+      currentTranslation = 'WEB';
+      originalText = text || '';
 
       verseText.textContent  = text || '';
       verseRef.textContent   = ref  || '';
       themeBadge.textContent = (daily ? 'Today · ' : '') + (themeLabel || 'Hope');
 
-      // Record in localStorage so we avoid repeats for 30 days
-      if (verseKey) recordShown(verseKey);
+      // Streak
+      if (daily && streak > 0) {
+        streakBadge.textContent = `🔥 ${streak}-day streak`;
+        streakBadge.classList.add('visible');
+      } else {
+        streakBadge.classList.remove('visible');
+      }
 
+      // Bookmark state
+      bookmarkBtn.textContent = bookmarked ? '★' : '☆';
+      bookmarkBtn.title = bookmarked ? 'Remove bookmark' : 'Bookmark this verse';
+
+      // Reset translation buttons to WEB
+      document.querySelectorAll('.trans-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.trans === 'WEB');
+      });
+
+      if (verseKey) recordShown(verseKey);
       triggerFadeIn();
     });
+
+    window.holyword.onLoadVerses(() => {});
   </script>
 </body>
 </html>
