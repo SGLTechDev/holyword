@@ -109,10 +109,18 @@
       border-radius: 10px;
       padding: 10px 13px;
       margin: 3px 0;
-      cursor: default;
-      transition: border-color 0.12s;
+      cursor: pointer;
+      transition: border-color 0.12s, background 0.12s;
     }
-    .result-item:hover { border-color: #7a4a1a; }
+    .result-item:hover { border-color: #d4882a; background: #2a1c07; }
+
+    .open-hint {
+      font-size: 9px;
+      color: #4a3010;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      margin-top: 5px;
+    }
 
     .result-ref {
       font-size: 11px;
@@ -183,6 +191,7 @@
     const closeBtn    = document.getElementById('close-btn');
 
     let totalVerses = 377;
+    let lastHits = [];
 
     closeBtn.addEventListener('click', () => window.holyword.hide());
     document.addEventListener('keydown', (e) => {
@@ -222,14 +231,23 @@
         return;
       }
 
-      countLabel.textContent = `${hits.length} result${hits.length !== 1 ? 's' : ''}`;
-      results.innerHTML = hits.map(v => `
-        <div class="result-item">
+      countLabel.textContent = `${hits.length} result${hits.length !== 1 ? 's' : ''} — click to open`;
+      results.innerHTML = hits.map((v, i) => `
+        <div class="result-item" data-idx="${i}">
           <div class="result-ref">${escapeHtml(v.book)} ${v.chapter}:${v.verse}</div>
           <div class="result-text">${highlight(v.text, q)}</div>
           ${v.theme ? `<span class="result-theme">${escapeHtml(v.theme)}</span>` : ''}
         </div>
       `).join('');
+
+      lastHits = hits;
+      results.querySelectorAll('.result-item').forEach(item => {
+        item.addEventListener('click', () => {
+          const idx = parseInt(item.dataset.idx);
+          const verse = lastHits[idx];
+          if (verse) window.holyword.showVerseFromSearch(verse);
+        });
+      });
     }
 
     window.holyword.onSearchOpened(({ totalVerses: n }) => {

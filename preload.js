@@ -26,4 +26,11 @@ contextBridge.exposeInMainWorld('holyword', {
   // Settings
   getSettings:  ()  => ipcRenderer.invoke('get-settings'),
   saveSettings: (s) => ipcRenderer.invoke('save-settings', s),
+  onSettingsOpened: (cb) => ipcRenderer.on('settings-opened', (_e, d) => cb(d)),
+
+  // Verse from search
+  showVerseFromSearch: (verse) => ipcRenderer.invoke('show-verse-from-search', verse),
+
+  // Next verse (random, same theme window)
+  nextVerse: () => ipcRenderer.invoke('next-verse'),
 });

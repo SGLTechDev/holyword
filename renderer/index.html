@@ -90,7 +90,7 @@
     /* Verse */
     .verse-text {
       color: #fff8ee;
-      font-size: 21px;
+      font-size: var(--verse-font-size, 21px);
       font-weight: 400;
       font-style: italic;
       text-align: center;
@@ -162,6 +162,19 @@
     }
 
     .bookmark-btn:hover { transform: scale(1.25); }
+
+    .icon-btn {
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      font-size: 14px;
+      padding: 2px 5px;
+      border-radius: 6px;
+      line-height: 1;
+      transition: transform 0.12s, opacity 0.12s;
+      color: #5a3a1a;
+    }
+    .icon-btn:hover { color: #d4882a; transform: scale(1.18); }
   </style>
 </head>
 <body>
@@ -181,6 +194,8 @@
       </div>
       <div class="bottom-row">
         <p class="hint">any key / click to dismiss &nbsp;·&nbsp; ⌘⌥S search &nbsp;·&nbsp; ⌘⌥K bookmarks</p>
+        <button class="icon-btn" id="next-btn" title="Next verse">↻</button>
+        <button class="icon-btn" id="copy-btn" title="Copy verse">⎘</button>
         <button class="bookmark-btn" id="bookmark-btn" title="Bookmark this verse">☆</button>
       </div>
     </div>
@@ -193,10 +208,23 @@
     const themeBadge  = document.getElementById('theme-badge');
     const streakBadge = document.getElementById('streak-badge');
     const bookmarkBtn = document.getElementById('bookmark-btn');
+    const copyBtn     = document.getElementById('copy-btn');
+    const nextBtn     = document.getElementById('next-btn');
 
     let currentVerse = null;
     let currentTranslation = 'WEB';
     let originalText = '';
+
+    // Apply persisted font size
+    const FONT_KEY = 'holyword_font_size';
+    const storedSize = parseInt(localStorage.getItem(FONT_KEY) || '21');
+    document.documentElement.style.setProperty('--verse-font-size', storedSize + 'px');
+
+    // Re-apply font size whenever verse is shown (in case settings changed)
+    function refreshFontSize() {
+      const sz = parseInt(localStorage.getItem(FONT_KEY) || '21');
+      document.documentElement.style.setProperty('--verse-font-size', sz + 'px');
+    }
 
     // ─── localStorage history (30-day dedup) ──────────────────────────────
     const HISTORY_KEY = 'holyword_shown_verses';
@@ -272,6 +300,26 @@
       bookmarkBtn.title = added ? 'Remove bookmark' : 'Bookmark this verse';
     });
 
+    // ─── Copy to clipboard ────────────────────────────────────────────────
+    copyBtn.addEventListener('click', async () => {
+      if (!currentVerse) return;
+      const textToCopy = `"${verseText.textContent}" — ${verseRef.textContent}`;
+      try {
+        await navigator.clipboard.writeText(textToCopy);
+        copyBtn.textContent = '✓';
+        copyBtn.style.color = '#5cb85c';
+        setTimeout(() => { copyBtn.textContent = '⎘'; copyBtn.style.color = ''; }, 1500);
+      } catch {
+        copyBtn.textContent = '!';
+        setTimeout(() => { copyBtn.textContent = '⎘'; }, 1500);
+      }
+    });
+
+    // ─── Next verse ───────────────────────────────────────────────────────
+    nextBtn.addEventListener('click', async () => {
+      await window.holyword.nextVerse();
+    });
+
     // ─── Receive verse from main ──────────────────────────────────────────
     window.holyword.onShowVerse((data) => {
       const { text, ref, themeLabel, verseKey, daily, streak, bookmarked, verseObj } = data;
@@ -302,6 +350,7 @@
       });
 
       if (verseKey) recordShown(verseKey);
+      refreshFontSize();
       triggerFadeIn();
     });
 

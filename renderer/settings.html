@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>HolyWord — Settings</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background: transparent;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      overflow: hidden;
+      -webkit-app-region: drag;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px) scale(0.98); }
+      to   { opacity: 1; transform: translateY(0)   scale(1); }
+    }
+
+    .card {
+      position: fixed;
+      inset: 0;
+      padding: 3px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #c8841a 0%, #e8a030 40%, #c06010 100%);
+      animation: fadeIn 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .inner {
+      width: 100%;
+      height: 100%;
+      background: #1c1108;
+      border-radius: 13px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .header {
+      padding: 14px 20px 10px;
+      display: flex;
+      align-items: center;
+      border-bottom: 1px solid #2a1e0a;
+      -webkit-app-region: drag;
+      flex-shrink: 0;
+    }
+
+    .title {
+      font-size: 13px;
+      font-weight: 700;
+      color: #d4882a;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .close-btn {
+      margin-left: auto;
+      background: transparent;
+      border: none;
+      color: #5a3a1a;
+      font-size: 16px;
+      cursor: pointer;
+      padding: 2px 8px;
+      border-radius: 6px;
+      line-height: 1;
+      -webkit-app-region: no-drag;
+    }
+    .close-btn:hover { color: #d4882a; }
+
+    .body {
+      flex: 1;
+      padding: 22px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+      -webkit-app-region: no-drag;
+      overflow-y: auto;
+    }
+
+    .section-label {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #5a3a1a;
+      margin-bottom: 8px;
+    }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .toggle-label {
+      font-size: 13px;
+      color: #c8a060;
+      flex: 1;
+    }
+
+    .toggle {
+      position: relative;
+      width: 40px;
+      height: 22px;
+      flex-shrink: 0;
+    }
+    .toggle input { opacity: 0; width: 0; height: 0; }
+    .slider {
+      position: absolute;
+      inset: 0;
+      background: #2a1e0a;
+      border-radius: 22px;
+      cursor: pointer;
+      border: 1px solid #3a2a14;
+      transition: background 0.2s;
+    }
+    .slider::before {
+      content: '';
+      position: absolute;
+      width: 16px;
+      height: 16px;
+      background: #5a3a1a;
+      border-radius: 50%;
+      top: 2px;
+      left: 2px;
+      transition: transform 0.2s, background 0.2s;
+    }
+    input:checked + .slider { background: #d4882a; border-color: #d4882a; }
+    input:checked + .slider::before { background: #1c1108; transform: translateX(18px); }
+
+    .time-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .time-label {
+      font-size: 13px;
+      color: #c8a060;
+      flex: 1;
+    }
+
+    .time-input {
+      background: #2a1e0a;
+      border: 1px solid #3a2a14;
+      border-radius: 8px;
+      color: #fff8ee;
+      font-size: 14px;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', monospace;
+      padding: 5px 10px;
+      outline: none;
+      width: 96px;
+      text-align: center;
+      cursor: pointer;
+    }
+    .time-input:focus { border-color: #d4882a; }
+
+    .font-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .font-label {
+      font-size: 13px;
+      color: #c8a060;
+      flex: 1;
+    }
+
+    .font-btns {
+      display: flex;
+      gap: 6px;
+    }
+
+    .font-btn {
+      background: #2a1e0a;
+      border: 1px solid #3a2a14;
+      border-radius: 8px;
+      color: #d4882a;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 12px;
+      cursor: pointer;
+      transition: border-color 0.12s, background 0.12s;
+      -webkit-app-region: no-drag;
+    }
+    .font-btn:hover { border-color: #d4882a; background: #2e1d08; }
+
+    .font-preview {
+      font-family: Georgia, 'Times New Roman', serif;
+      font-style: italic;
+      color: #c8a060;
+      font-size: 13px;
+      text-align: center;
+      padding: 10px 14px;
+      background: #221506;
+      border: 1px solid #2a1e0a;
+      border-radius: 10px;
+      line-height: 1.5;
+      transition: font-size 0.15s;
+    }
+
+    .divider {
+      height: 1px;
+      background: #2a1e0a;
+      flex-shrink: 0;
+    }
+
+    .save-btn {
+      background: linear-gradient(90deg, #c8841a, #e8a030);
+      border: none;
+      border-radius: 10px;
+      color: #1c1108;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      padding: 10px 0;
+      cursor: pointer;
+      width: 100%;
+      transition: opacity 0.15s;
+      -webkit-app-region: no-drag;
+    }
+    .save-btn:hover { opacity: 0.88; }
+    .save-btn:active { opacity: 0.75; }
+
+    .saved-msg {
+      text-align: center;
+      font-size: 11px;
+      color: #5cb85c;
+      letter-spacing: 0.06em;
+      height: 14px;
+      transition: opacity 0.3s;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="inner">
+      <div class="header">
+        <span class="title">⚙ Settings</span>
+        <button class="close-btn" id="close-btn">✕</button>
+      </div>
+      <div class="body">
+
+        <div>
+          <div class="section-label">Notifications</div>
+          <div class="toggle-row">
+            <span class="toggle-label">Daily verse notification</span>
+            <label class="toggle">
+              <input type="checkbox" id="notif-enabled" checked />
+              <span class="slider"></span>
+            </label>
+          </div>
+        </div>
+
+        <div>
+          <div class="section-label">Notification time</div>
+          <div class="time-row">
+            <span class="time-label">Remind me daily at</span>
+            <input type="time" class="time-input" id="notif-time" value="08:00" />
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <div>
+          <div class="section-label">Verse font size</div>
+          <div class="font-row">
+            <span class="font-label">Adjust text size</span>
+            <div class="font-btns">
+              <button class="font-btn" id="font-dec">A−</button>
+              <button class="font-btn" id="font-inc">A+</button>
+            </div>
+          </div>
+          <div class="font-preview" id="font-preview">
+            "For I know the plans I have for you…" — Jeremiah 29:11
+          </div>
+        </div>
+
+        <div style="margin-top:auto;">
+          <button class="save-btn" id="save-btn">Save Settings</button>
+          <div class="saved-msg" id="saved-msg" style="opacity:0;">Settings saved</div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const closeBtn     = document.getElementById('close-btn');
+    const notifEnabled = document.getElementById('notif-enabled');
+    const notifTime    = document.getElementById('notif-time');
+    const fontDec      = document.getElementById('font-dec');
+    const fontInc      = document.getElementById('font-inc');
+    const fontPreview  = document.getElementById('font-preview');
+    const saveBtn      = document.getElementById('save-btn');
+    const savedMsg     = document.getElementById('saved-msg');
+
+    const FONT_KEY = 'holyword_font_size';
+    const FONT_MIN = 14;
+    const FONT_MAX = 32;
+    const FONT_DEFAULT = 21;
+    const FONT_STEP = 2;
+
+    let currentFontSize = parseInt(localStorage.getItem(FONT_KEY) || FONT_DEFAULT);
+
+    function applyFontPreview() {
+      fontPreview.style.fontSize = currentFontSize + 'px';
+    }
+
+    applyFontPreview();
+
+    fontDec.addEventListener('click', () => {
+      if (currentFontSize > FONT_MIN) {
+        currentFontSize -= FONT_STEP;
+        applyFontPreview();
+      }
+    });
+
+    fontInc.addEventListener('click', () => {
+      if (currentFontSize < FONT_MAX) {
+        currentFontSize += FONT_STEP;
+        applyFontPreview();
+      }
+    });
+
+    closeBtn.addEventListener('click', () => window.holyword.hide());
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') window.holyword.hide();
+    });
+
+    saveBtn.addEventListener('click', async () => {
+      const settings = {
+        notificationsEnabled: notifEnabled.checked,
+        notificationTime: notifTime.value || '08:00',
+      };
+      await window.holyword.saveSettings(settings);
+      localStorage.setItem(FONT_KEY, String(currentFontSize));
+      savedMsg.style.opacity = '1';
+      setTimeout(() => { savedMsg.style.opacity = '0'; }, 2000);
+    });
+
+    window.holyword.onSettingsOpened((s) => {
+      notifEnabled.checked = s.notificationsEnabled !== false;
+      notifTime.value = s.notificationTime || '08:00';
+      currentFontSize = parseInt(localStorage.getItem(FONT_KEY) || FONT_DEFAULT);
+      applyFontPreview();
+    });
+  </script>
+</body>
+</html>

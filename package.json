@@ -1,6 +1,6 @@
 {
   "name": "holyword",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "HolyWord — Beautiful cross-platform Bible verse overlay with daily notifications, search, bookmarks, and streak tracking",
   "main": "main.js",
   "author": "SGLTechDev <sgltechdev@gmail.com>",

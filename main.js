@@ -14,6 +14,7 @@ let themePool = {};
 let verseWindow = null;
 let searchWindow = null;
 let bookmarksWindow = null;
+let settingsWindow = null;
 let tray = null;
 let isQuitting = false;
 let notifTimer = null;
@@ -285,6 +286,34 @@ function createBookmarksWindow() {
   bookmarksWindow.on('blur', () => bookmarksWindow.hide());
 }
 
+function createSettingsWindow() {
+  settingsWindow = new BrowserWindow({
+    width: 420,
+    height: 380,
+    show: false,
+    frame: false,
+    transparent: true,
+    alwaysOnTop: true,
+    skipTaskbar: true,
+    resizable: false,
+    webPreferences: {
+      preload: path.join(__dirname, 'preload.js'),
+      contextIsolation: true,
+      nodeIntegration: false,
+    },
+  });
+
+  settingsWindow.loadFile(path.join(__dirname, 'renderer', 'settings.html'));
+
+  settingsWindow.on('close', (e) => {
+    if (isQuitting) return;
+    e.preventDefault();
+    settingsWindow.hide();
+  });
+
+  settingsWindow.on('blur', () => settingsWindow.hide());
+}
+
 // ─── Show Windows ─────────────────────────────────────────────────────────────
 
 function centerAndShow(win) {
@@ -338,6 +367,13 @@ function showBookmarks() {
   bookmarksWindow.webContents.send('bookmarks-opened', { bookmarks: getBookmarks() });
 }
 
+function showSettings() {
+  if (!settingsWindow) return;
+  const settings = loadJSON('settings.json', { notificationTime: '08:00', notificationsEnabled: true });
+  centerAndShow(settingsWindow);
+  settingsWindow.webContents.send('settings-opened', settings);
+}
+
 // ─── Tray ─────────────────────────────────────────────────────────────────────
 
 function createTray() {
@@ -362,6 +398,7 @@ function createTray() {
     { type: 'separator' },
     { label: 'Search Verses  (⌘⌥S)', click: showSearch },
     { label: 'Bookmarks  (⌘⌥K)', click: showBookmarks },
+    { label: 'Settings  (⌘⌥,)', click: showSettings },
     { type: 'separator' },
     {
       label: 'Launch at Login',
@@ -383,6 +420,7 @@ ipcMain.on('hide-window', () => {
   if (verseWindow) verseWindow.hide();
   if (searchWindow) searchWindow.hide();
   if (bookmarksWindow) bookmarksWindow.hide();
+  if (settingsWindow) settingsWindow.hide();
 });
 
 ipcMain.handle('toggle-bookmark', async (_e, verse, highlight) => {
@@ -428,6 +466,31 @@ ipcMain.handle('fetch-translation', async (_e, verse, translation) => {
 
 ipcMain.handle('get-streak', async () => getStreak());
 
+ipcMain.handle('show-verse-from-search', async (_e, verse) => {
+  if (!verse || !verseWindow) return;
+  if (searchWindow) searchWindow.hide();
+  const streakData = getStreak();
+  verseWindow.webContents.send('show-verse', {
+    text: verse.text,
+    ref: `${verse.book} ${verse.chapter}:${verse.verse}  —  ${verse.translation || 'WEB'}`,
+    theme: verse.theme || 'hope',
+    themeLabel: THEME_LABELS[verse.theme] || verse.theme || 'Hope',
+    themeOfDay: todayTheme(),
+    themeOfDayLabel: THEME_LABELS[todayTheme()] || todayTheme(),
+    daily: false,
+    verseKey: `${verse.book}|${verse.chapter}|${verse.verse}`,
+    streak: streakData.streak,
+    longestStreak: streakData.longestStreak,
+    bookmarked: isBookmarked(verse),
+    verseObj: { book: verse.book, chapter: verse.chapter, verse: verse.verse, text: verse.text, translation: verse.translation || 'WEB', theme: verse.theme },
+  });
+  centerAndShow(verseWindow);
+});
+
+ipcMain.handle('next-verse', async () => {
+  showVerse(false);
+});
+
 ipcMain.handle('get-settings', async () => {
   return loadJSON('settings.json', { notificationTime: '08:00', notificationsEnabled: true });
 });
@@ -458,6 +521,7 @@ app.whenReady().then(() => {
   createVerseWindow();
   createSearchWindow();
   createBookmarksWindow();
+  createSettingsWindow();
   createTray();
   scheduleNotifications();
 
@@ -466,6 +530,7 @@ app.whenReady().then(() => {
     ['CommandOrControl+Alt+D', () => showVerse(true)],
     ['CommandOrControl+Alt+S', showSearch],
     ['CommandOrControl+Alt+K', showBookmarks],
+    ['CommandOrControl+Alt+,', showSettings],
   ];
 
   for (const [key, fn] of shortcuts) {
