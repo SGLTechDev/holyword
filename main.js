@@ -198,120 +198,52 @@ function scheduleNotifications() {
 
 // ─── Windows ──────────────────────────────────────────────────────────────────
 
-function createVerseWindow() {
-  verseWindow = new BrowserWindow({
-    width: 800,
-    height: 460,
+// One frameless always-on-top panel. Sandboxed renderer, no Node, and it can
+// never navigate away or open other windows (everything it shows is local).
+function makePanel(file, { width, height, resizable }) {
+  const win = new BrowserWindow({
+    width, height, resizable,
     show: false,
     frame: false,
     transparent: true,
     alwaysOnTop: true,
     skipTaskbar: true,
-    resizable: false,
     webPreferences: {
       preload: path.join(__dirname, 'preload.js'),
       contextIsolation: true,
       nodeIntegration: false,
+      sandbox: true,
     },
   });
+  win.webContents.setWindowOpenHandler(() => ({ action: 'deny' }));
+  win.webContents.on('will-navigate', (e) => e.preventDefault());
+  win.loadFile(path.join(__dirname, 'renderer', file));
+  win.on('close', (e) => {
+    if (isQuitting) return;
+    e.preventDefault();
+    win.hide();
+  });
+  win.on('blur', () => win.hide());
+  return win;
+}
 
-  verseWindow.loadFile(path.join(__dirname, 'renderer', 'index.html'));
-
+function createVerseWindow() {
+  verseWindow = makePanel('index.html', { width: 800, height: 460, resizable: false });
   verseWindow.webContents.on('did-finish-load', () => {
     verseWindow.webContents.send('load-verses', verses);
   });
-
-  verseWindow.on('close', (e) => {
-    if (isQuitting) return;
-    e.preventDefault();
-    verseWindow.hide();
-  });
-
-  verseWindow.on('blur', () => verseWindow.hide());
 }
 
 function createSearchWindow() {
-  searchWindow = new BrowserWindow({
-    width: 680,
-    height: 520,
-    show: false,
-    frame: false,
-    transparent: true,
-    alwaysOnTop: true,
-    skipTaskbar: true,
-    resizable: true,
-    webPreferences: {
-      preload: path.join(__dirname, 'preload.js'),
-      contextIsolation: true,
-      nodeIntegration: false,
-    },
-  });
-
-  searchWindow.loadFile(path.join(__dirname, 'renderer', 'search.html'));
-
-  searchWindow.on('close', (e) => {
-    if (isQuitting) return;
-    e.preventDefault();
-    searchWindow.hide();
-  });
-
-  searchWindow.on('blur', () => searchWindow.hide());
+  searchWindow = makePanel('search.html', { width: 680, height: 520, resizable: true });
 }
 
 function createBookmarksWindow() {
-  bookmarksWindow = new BrowserWindow({
-    width: 680,
-    height: 520,
-    show: false,
-    frame: false,
-    transparent: true,
-    alwaysOnTop: true,
-    skipTaskbar: true,
-    resizable: true,
-    webPreferences: {
-      preload: path.join(__dirname, 'preload.js'),
-      contextIsolation: true,
-      nodeIntegration: false,
-    },
-  });
-
-  bookmarksWindow.loadFile(path.join(__dirname, 'renderer', 'bookmarks.html'));
-
-  bookmarksWindow.on('close', (e) => {
-    if (isQuitting) return;
-    e.preventDefault();
-    bookmarksWindow.hide();
-  });
-
-  bookmarksWindow.on('blur', () => bookmarksWindow.hide());
+  bookmarksWindow = makePanel('bookmarks.html', { width: 680, height: 520, resizable: true });
 }
 
 function createSettingsWindow() {
-  settingsWindow = new BrowserWindow({
-    width: 420,
-    height: 380,
-    show: false,
-    frame: false,
-    transparent: true,
-    alwaysOnTop: true,
-    skipTaskbar: true,
-    resizable: false,
-    webPreferences: {
-      preload: path.join(__dirname, 'preload.js'),
-      contextIsolation: true,
-      nodeIntegration: false,
-    },
-  });
-
-  settingsWindow.loadFile(path.join(__dirname, 'renderer', 'settings.html'));
-
-  settingsWindow.on('close', (e) => {
-    if (isQuitting) return;
-    e.preventDefault();
-    settingsWindow.hide();
-  });
-
-  settingsWindow.on('blur', () => settingsWindow.hide());
+  settingsWindow = makePanel('settings.html', { width: 420, height: 380, resizable: false });
 }
 
 // ─── Show Windows ─────────────────────────────────────────────────────────────

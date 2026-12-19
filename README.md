@@ -24,7 +24,7 @@ A beautiful, cross-platform desktop Bible verse app that delivers daily scriptur
 
 | Layer | Technology |
 |-------|-----------|
-| Framework | [Electron](https://www.electronjs.org/) 31.x |
+| Framework | [Electron](https://www.electronjs.org/) 45.x |
 | Languages | JavaScript (ES2022), HTML5, CSS3 |
 | Build | [electron-builder](https://www.electron.build/) |
 | Bible Data | 377 curated verses (WEB) bundled; KJV via [bible-api.com](https://bible-api.com) |
